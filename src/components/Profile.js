@@ -46,11 +46,14 @@ export default function Profile() {
     }
   };
 
-  const currentAvatarUrl =
-    preview ||
-    (user?.avatar
-      ? `${process.env.REACT_APP_API_URL}/uploads/${user.avatar}`
-      : null);
+  const resolveAvatarUrl = (avatar) => {
+    if (!avatar) return null;
+    return avatar.startsWith("http")
+      ? avatar
+      : `${process.env.REACT_APP_API_URL}/uploads/${avatar}`;
+  };
+
+  const currentAvatarUrl = preview || resolveAvatarUrl(user?.avatar);
 
   const initialLetter =
     user?.firstName?.charAt(0)?.toUpperCase() ||
@@ -62,7 +65,6 @@ export default function Profile() {
       <div className="row justify-content-center">
         <div className="col-12 col-md-8 col-lg-6">
           <div className="card border-0 shadow-sm rounded-4 bg-white overflow-hidden">
-            {/* الغلاف العلوي */}
             <div
               style={{
                 height: "110px",
@@ -74,7 +76,6 @@ export default function Profile() {
               className="card-body p-4 text-center position-relative"
               style={{ marginTop: "-55px", zIndex: 2 }}
             >
-              {/* الصورة الشخصية */}
               {currentAvatarUrl ? (
                 <img
                   src={currentAvatarUrl}
@@ -116,7 +117,6 @@ export default function Profile() {
                     </button>
                   </div>
 
-                  {/* روابط سريعة */}
                   <div className="row g-2 text-start mb-4">
                     <div className="col-6">
                       <Link
@@ -154,7 +154,6 @@ export default function Profile() {
                   </button>
                 </>
               ) : (
-                /* فورم تعديل البيانات */
                 <form onSubmit={handleSave} className="text-start mt-2">
                   <div className="row g-2 mb-3">
                     <div className="col-6">

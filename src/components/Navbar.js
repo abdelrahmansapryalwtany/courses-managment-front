@@ -2,12 +2,19 @@ import { useSelector, useDispatch } from "react-redux";
 import { logout } from "../rtk/slices/auth-slice";
 import { NavLink, Link } from "react-router-dom";
 import { Toast } from "../utils/toast";
+
 function Navbar() {
   const cart = useSelector((state) => state.cart);
   const { token, user } = useSelector((state) => state.auth);
   const isAdmin = user?.role === "ADMIN" || user?.role === "MANAGER";
   const wishlist = useSelector((state) => state.wishlist);
   const dispatch = useDispatch();
+
+  const avatarSrc = user?.avatar
+    ? user.avatar.startsWith("http")
+      ? user.avatar
+      : `${process.env.REACT_APP_API_URL}/uploads/${user.avatar}`
+    : null;
 
   return (
     <nav
@@ -130,9 +137,9 @@ function Navbar() {
                   className="btn btn-light border rounded-pill d-flex align-items-center gap-2 px-3 py-1 fw-semibold text-dark"
                   title="My Profile"
                 >
-                  {user?.avatar ? (
+                  {avatarSrc ? (
                     <img
-                      src={`${process.env.REACT_APP_API_URL}/uploads/${user.avatar}`}
+                      src={avatarSrc}
                       alt={user.firstName}
                       className="rounded-circle object-fit-cover"
                       style={{ width: "26px", height: "26px" }}
